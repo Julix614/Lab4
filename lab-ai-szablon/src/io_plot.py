@@ -1,5 +1,5 @@
 """
-Wczytywanie danych i wizualizacja - OSOBA A.
+Wczytywanie danych i wizualizacja - OSOBA C.
 
 Zadanie: zaimplementowac ponizsze funkcje przy pomocy agenta AI.
 Nie zmieniaj nazw funkcji ani kolejnosci argumentow - main.py

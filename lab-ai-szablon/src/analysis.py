@@ -16,7 +16,6 @@ def srednie_hr(df):
     Returns:
         float: srednie tetno w bpm.
     """
-    # TODO: zaimplementuj obliczenie sredniej
     if df is None or df.empty or "HR (bpm)" not in df.columns:
         return float("nan")
 
@@ -36,7 +35,7 @@ def maks_hr(df):
     Returns:
         float: maksymalne tetno w bpm.
     """
-    # TODO: zaimplementuj znalezienie maksimum
+
     if df is None or df.empty or "HR (bpm)" not in df.columns:
         return float("nan")
 

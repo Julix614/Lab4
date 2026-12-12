@@ -15,18 +15,20 @@ import matplotlib.pyplot as plt  # noqa: E402
 
 
 def wczytaj_dane(sciezka):
-    """Wczytuje dane z pliku CSV i zwraca ramke danych (pandas.DataFrame).
+    """Wczytuje dane z pliku CSV, stosuje uzgodnione czyszczenie i zwraca DataFrame."""
+    df = pd.read_csv(sciezka)[["czas (s)", "HR (bpm)"]].copy()
 
-    Plik ma dwie kolumny: 'czas (s)' oraz 'HR (bpm)'.
+    df["czas (s)"] = pd.to_numeric(df["czas (s)"], errors="coerce")
+    df["HR (bpm)"] = pd.to_numeric(df["HR (bpm)"], errors="coerce")
 
-    Args:
-        sciezka (str): sciezka do pliku CSV.
+    # Zakres kontrolny HR (reguła dydaktyczna 30-220 bpm): wartości poza zakresem -> NaN
+    poza_zakresem = (df["HR (bpm)"] < 30) | (df["HR (bpm)"] > 220)
+    df.loc[poza_zakresem, "HR (bpm)"] = float("nan")
 
-    Returns:
-        pandas.DataFrame: wczytane dane.
-    """
-    df = pd.read_csv(sciezka)
-    return df[["czas (s)", "HR (bpm)"]]
+    # Jeśli w parze ustalicie usuwanie powtórzonego czasu (np. zachowanie pierwszego wpisu):
+    # df = df.drop_duplicates(subset=["czas (s)"], keep="first")
+
+    return df.reset_index(drop=True)
 
 
 def rysuj_wykres(df, plik_wyjsciowy):
